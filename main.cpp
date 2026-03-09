@@ -1,15 +1,37 @@
 // COMSC-210 | Lab 19 | Loma Kim
 #include <iostream>
+#include <fstream>
 using namespace std;
 
-struct ReviewNode {
-    double rating;
-    string comment;
+struct Review {
+        double rating;
+        string comment;
 
-    ReviewNode* next;
+        Review* next;
+    };
+
+class Movie {
+    private:
+    string title;
+    Review* head;
+    
+    public:
+    //CONSTRUCTOR
+    Movie() { head->next = nullptr; }
+
+    //MUTATORS
+    void setTitle(string t) { title = t; }
+    void newReview(string, double, Review);
+
+    //ACCESSORS
+    //print movie revews
 };
 
 int main() {
+    //DECLARATIONS
+    
+
+    /*
     //DECLARATIONS
     ReviewNode* head = nullptr; //Points to head
     ReviewNode* current;        //Points to current node when traversing list
@@ -109,6 +131,24 @@ int main() {
         current = current->next;            //go to next node
     }
     cout << "\t> Average: " << (totalR / --count);
+    */
 
     return 0;
+}
+
+void Movie::newReview(string c, double r,) {
+    Review n = new Review;       //dynamically allocate new node
+    if(!head) {                     //if list is empty
+        head = n;             //head points to new node  
+        n->next = nullptr;    //new node points to nullptr
+        n->rating = tempR;    //assign values to new node
+        n->comment = tempC;   
+    }
+    else {                          //if list is not empty
+        //assign head pointer location to new node
+        newNode->next = head;
+        newNode->rating = tempR;    //assign values to newnode
+        newNode->comment = tempC;
+        head = newNode;             //head points to new node
+    }    
 }
